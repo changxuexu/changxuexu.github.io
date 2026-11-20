@@ -974,6 +974,7 @@ public class ShopServiceImpl extends ServiceImpl<ShopMapper, Shop> implements IS
 ```java
 
 private boolean tryLock(String key) {
+    // setnx lock 1
     Boolean flag = stringRedisTemplate.opsForValue().setIfAbsent(key, "1", 10, TimeUnit.SECONDS);
     return BooleanUtil.isTrue(flag);
 }
@@ -1014,6 +1015,10 @@ private void unlock(String key) {
             }
             //4.4 成功，根据id查询数据库
              shop = getById(id);
+            
+            // 测试：模拟重建的延时: 高并发，缓存重建的时间比较久
+            // Thread.sleep(200);
+            
             // 5.不存在，返回错误
             if(shop == null){
                  //将空值写入redis
