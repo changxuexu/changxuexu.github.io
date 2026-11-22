@@ -3651,6 +3651,12 @@ var data_jsplug = {
           title: "uview-ultra v4版本，是uni-app-x生态框架，基于uview-plus v3升级而来，最大化保持uview的API兼容性。",
         },
         {
+          name: "uView Pro X【x】",
+          href: "https://x.uviewpro.cn",
+          href_spare: "",
+          title: "uView Pro X 是基于 TS + UVUE、面向 uni-app x 的 UI 组件库，是 uView Pro 在 uni-app x 生态下的迁移版本（TS 版）。组件统一使用 ux- 前缀，源码为强类型 TS，App 端编译为 Kotlin / Swift 原生代码，一套代码原生运行于 App（Android / iOS / HarmonyOS）、H5、微信与支付宝小程序。",
+        },
+        {
           name: "Cool Uni",
           href: "https://uni-docs.cool-js.com",
           href_spare: "",
