@@ -1157,11 +1157,13 @@ public class CacheClient {
         // 设置逻辑过期
         RedisData redisData = new RedisData();
         redisData.setData(value);
+        // ???
         redisData.setExpireTime(LocalDateTime.now().plusSeconds(unit.toSeconds(time)));
         // 写入Redis
         stringRedisTemplate.opsForValue().set(key, JSONUtil.toJsonStr(redisData));
     }
-
+	
+    // 缓存穿透
     public <R,ID> R queryWithPassThrough(
             String keyPrefix, ID id, Class<R> type, Function<ID, R> dbFallback, Long time, TimeUnit unit){
         String key = keyPrefix + id;
