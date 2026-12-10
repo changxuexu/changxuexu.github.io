@@ -195,6 +195,7 @@ var data_daily = {
 		{ name: "JSON解析工具", href: "https://www.sojson.com", title: "JSON工具、解密加密、正则生成、前端工具、开发文档等" },
         { name: "cxy521", href: "http://www.cxy521.com", title: "" },
         { name: "LearnKu论坛", href: "https://learnku.com/", title: "" },
+        { name: "V2EX", href: "https://www.v2ex.com", title: "" },
         { name: "书栈网", href: "https://www.bookstack.cn", title: "" },
         { name: "开发综合文档", href: "https://devdocs.io", title: "" },
         {
