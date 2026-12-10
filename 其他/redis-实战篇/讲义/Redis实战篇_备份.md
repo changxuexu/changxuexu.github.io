@@ -1340,17 +1340,25 @@ private CacheClient cacheClient;
 
 场景分析：如果我们的id具有太明显的规则，用户或者说商业对手很容易猜测出来我们的一些敏感信息，比如商城在一天时间内，卖出了多少单，这明显不合适。
 
-场景分析二：随着我们商城规模越来越大，mysql的单表的容量不宜超过500W，数据量过大之后，我们要进行拆库拆表，但拆分表了之后，他们从逻辑上讲他们是同一张表，所以他们的id是不能一样的， 于是乎我们需要保证id的唯一性。
+场景分析二：随着我们商城规模越来越大，mysql的单表的容量不宜超过500W，数据量过大之后，我们要进行拆库拆表，但**拆分表了之后**，他们从逻辑上讲他们是同一张表，所以他们的**id是不能一样**的， 于是乎我们需要**保证id的唯一性**。
 
-**全局ID生成器**，是一种在分布式系统下用来生成全局唯一ID的工具，一般要满足下列特性：
+**全局ID生成器**，是一种在**分布式系统下**用来生成全局唯一ID的工具，一般要满足下列特性：
 
-![1653363100502](.\Redis实战篇.assets\1653363100502.png)
+​	**唯一性**：很多业务要求这个id唯一
+
+​	**高可用**：任何情况下生成可用的id
+
+​	**高性能**：生成id速度足够快
+
+​	**递增性**：确保逐渐变大，有利于索引
+
+​	**安全性**：id的规律性不能太明显，保证安全
 
 为了增加ID的安全性，我们可以不直接使用Redis自增的数值，而是拼接一些其它信息：
 
 ![1653363172079](.\Redis实战篇.assets\1653363172079.png)ID的组成部分：符号位：1bit，永远为0
 
-时间戳：31bit，以秒为单位，可以使用69年
+时间戳：31bit，以**秒**为单位，可以使用69年
 
 序列号：32bit，秒内的计数器，支持每秒产生2^32个不同ID
 
@@ -1373,7 +1381,8 @@ public class RedisIdWorker {
     public RedisIdWorker(StringRedisTemplate stringRedisTemplate) {
         this.stringRedisTemplate = stringRedisTemplate;
     }
-
+	
+    // keyPrefix 业务前缀，区分不同的业务
     public long nextId(String keyPrefix) {
         // 1.生成时间戳
         LocalDateTime now = LocalDateTime.now();
@@ -1392,7 +1401,7 @@ public class RedisIdWorker {
 }
 ```
 
-测试类
+测试类-16
 
 知识小贴士：关于countdownlatch
 
