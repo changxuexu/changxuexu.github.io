@@ -4276,6 +4276,11 @@ var data_canvas = {
           href: "http://www.yanhuangxueyuan.com",
           title: "个人博客入门",
         },
+        {
+          name: "Three.js 3D案例库",
+          href: "https://threejs.cc",
+          title: "",
+        }
       ],
     },
     {
